@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function soNgayTrongThang(input) {
+        let parts = input.split("/");
+        let month = parseInt(parts[0]);
+        let year = parseInt(parts[1]);
+
+        let days;
+
+        switch (month) {
+          case 1:
+          case 3:
+          case 5:
+          case 7:
+          case 8:
+          case 10:
+          case 12:
+            days = 31;
+            break;
+
+          case 4:
+          case 6:
+          case 9:
+          case 11:
+            days = 30;
+            break;
+          case 2:
+            if ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) {
+              days = 29;
+            } else {
+              days = 28;
+            }
+            break;
+        }
+        return "Tháng " + month + "/ " + year + " có " + days + " ngày";
+      }
+
+      let input = prompt("Nhập tháng/năm theo định dạng MM/yyyy: ");
+      let result = soNgayTrongThang(input);
+      document.write(result);
+    </script>
+  </body>
+</html>

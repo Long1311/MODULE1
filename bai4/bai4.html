@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    th,td {
+      border: 1px solid black;
+      text-align: center;
+      padding: 10px;
+      background-color: greenyellow;
+    }
+  </style>
+  <body>
+    <script>
+      class congNhan {
+        stt;
+        name;
+        dob;
+        adress;
+        luong;
+        chucVu;
+
+        constructor(stt, name, dob, adress, luong, chucVu) {
+          this.stt = stt;
+          this.name = name;
+          this.dob = dob;
+          this.adress = adress;
+          this.luong = luong;
+          this.chucVu = chucVu;
+        }
+      }
+
+      let conNhan1 = new congNhan(1,"Trương Tấn A","11-11-1997","Quảng Nam",2000,"Abc");
+      let conNhan2 = new congNhan(2,"Trương Tấn B","11-11-1998","Đà Nẵng",2000,"Abc");
+      let conNhan3 = new congNhan(3,"Trương Tấn C","11-11-1999","Huế",2000,"Abc");
+
+      let danhSach = [conNhan1, conNhan2, conNhan3];
+
+      function displayCongNhan() {
+        let board = `<table style="border: 2px solid black;">`;
+        board +=
+          "<tr>" +
+          "<th>STT</th>" +
+          "<th>Họ Và Tên</th>" +
+          "<th>Ngày Sinh</th>" +
+          "<th>Đại Chỉ</th>" +
+          "<th>Lương</th>" +
+          "<th>Chức Vụ</th>" +
+          "</tr>";
+
+        for (let i = 0; i < danhSach.length; i++) {
+          board += `<tr><td>${danhSach[i].stt}</td>
+                        <td>${danhSach[i].name}</td>
+                        <td>${danhSach[i].dob}</td>
+                        <td>${danhSach[i].adress}</td>
+                        <td>${danhSach[i].luong}</td>
+                        <td>${danhSach[i].chucVu}</td>
+                        </tr>
+                        `;
+        }
+        board += "</table>";
+        document.write(board);
+      }
+
+      displayCongNhan();
+    </script>
+  </body>
+</html>

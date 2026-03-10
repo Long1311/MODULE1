@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let n;
+      n = parseInt(prompt("Nhập số phần tử của mảng (<=50):"));
+
+      if (n > 50 || n <= 0) {
+        alert("Số phần tử không hợp lệ");
+      }
+
+      let arr = [];
+
+      for (let i = 0; i < n; i++) {
+        arr[i] = parseInt(prompt("Nhập phần tử thứ" + (i + 1)));
+      }
+
+      document.write("Mảng đã nhập: ");
+      for (let i = 0; i < arr.length; i++) {
+        document.write(arr[i] + " ");
+      }
+
+      document.write("<br>");
+
+      let sum = 0;
+      let cout = 0;
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] % 3 === 0) {
+          sum += arr[i];
+          cout++;
+        }
+      }
+
+      if (cout > 0) {
+        let avg = sum / cout;
+        document.write("TBC của các số chia hết cho 3 là: " + avg);
+      } else {
+        document.write("ko có số nào chia hết cho 3 là: ");
+      }
+    </script>
+  </body>
+</html>
